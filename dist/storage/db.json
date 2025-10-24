@@ -19,6 +19,10 @@
     {
       "name": "warehouse",
       "unique": []
+    },
+    {
+      "name": "accounts",
+      "unique": []
     }
   ]
 }

@@ -1,0 +1,349 @@
+.dropdown-item {
+    cursor: pointer;
+}
+
+.btn-custom:hover {
+    transform: scale(1.08) !important;
+    display: inline-block !important;
+    width: auto !important;
+    min-width: unset !important;
+    padding: 0.5rem 1rem !important;
+}
+
+.btn-custom {
+    transition: 0.3s all ease-in !important;
+}
+
+.h-custom {
+    color: #080f1e !important;
+}
+
+.bg-dark, .bg-primary {
+    background-color: #173321 !important;
+}
+
+.btn-primary {
+    background-color: #173321 !important;
+}
+
+.text-primary {
+    color: #173321 !important;
+}
+
+.btn-custom,
+.btn-dark {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    width: auto;
+    background-color: #173321 !important;
+    border-color: #6bc239;
+    color: white;
+    cursor: pointer;
+}
+
+.progress-bar {
+    background-color: #173321 !important;
+    border-color: #6bc239;
+    color: white;
+}
+
+.btn-link {
+    color: white;
+}
+
+.copy-btn {
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copy-btn i {
+    font-size: 16px;
+}
+
+.account-name {
+    color: #333;
+    /* Darker text for the business name */
+    font-size: 1.1em;
+}
+
+.icon-spacer {
+    margin: 0 8px;
+    /* Adds space around the icon */
+    color: #6c757d;
+    /* A muted color for the arrow */
+}
+
+.account-number {
+    font-family: "Courier New", Courier, monospace;
+    /* Use a monospaced font for numbers */
+    font-weight: bold;
+}
+
+.bank-name {
+    font-style: italic;
+    color: #6c757d;
+    /* Muted color for the bank name */
+}
+
+/* ====== General Card Styles ====== */
+
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-header {
+    background-color: #173321 !important;
+    color: white;
+    border-bottom: 1px solid #173321 !important;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+}
+
+.header-title {
+    margin: 0;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+
+
+/* ====== Modal Customizations ====== */
+.modal-content {
+    border-radius: 12px;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+/* ====== Referral Section ====== */
+code {
+    background-color: #e9ecef;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* ====== List Group Item ====== */
+.list-group-item {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+/* ====== Media Queries for Responsive Design ====== */
+@media (max-width: 1024px) {
+    .container-fluid {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    h4.mb-4 {
+        font-size: 1.2rem;
+    }
+
+    .card-header h5,
+    .card-body h6,
+    .card-body p {
+        font-size: 1rem;
+    }
+
+    .btn-custom {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.95rem;
+        display: inline-block;
+        width: auto;
+    }
+
+    .modal-title {
+        font-size: 1.1rem;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+    }
+
+    .list-group-item {
+        font-size: 0.9rem;
+    }
+
+    .btn-custom {
+        text-align: center;
+        display: inline-block;
+        width: auto;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+}
+
+@media (max-width: 425px) {
+    h4.mb-4 {
+        font-size: 1.1rem;
+    }
+
+    .modal-body .form-label {
+        font-size: 0.9rem;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.95rem;
+        padding: 0.4rem 0.75rem;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+    }
+}
+
+@media (max-width: 375px) {
+
+    .card-body h6,
+    .card-body p {
+        font-size: 0.9rem;
+    }
+
+    .btn-custom {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+        display: inline-block;
+        width: auto;
+    }
+
+    .modal-title {
+        font-size: 1rem;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .container-fluid {
+        padding: 0.5rem;
+    }
+
+    .card-header,
+    .card-body {
+        padding: 0.75rem;
+    }
+
+    .btn-custom {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.85rem;
+        display: inline-block;
+        width: auto;
+    }
+
+    .header-title {
+        margin: 0;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Medium screens (table fits nicely without scroll) */
+@media (max-width: 1024px) {
+    .table {
+        font-size: 0.95rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .table {
+        font-size: 0.9rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.5rem;
+        white-space: nowrap;
+    }
+}
+
+/* Small phones */
+@media (max-width: 576px) {
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .card-body {
+        overflow-x: auto;
+        /* Enables horizontal scroll */
+    }
+
+    .table th,
+    .table td {
+        white-space: nowrap;
+        /* Prevents text wrapping in cells */
+    }
+}
+
+/* Extra small phones (320px and up) */
+@media (max-width: 320px) {
+    .table {
+        font-size: 0.8rem;
+    }
+}

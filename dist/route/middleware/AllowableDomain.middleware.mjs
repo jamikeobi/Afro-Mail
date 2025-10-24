@@ -3,6 +3,7 @@ dotenv.config();
 
 const ALLOWED_DEV_DOMAINS = [
   'http://localhost:5000',
+  'http://localhost:2000',
 ];
 
 const ALLOWED_PROD_DOMAINS = [];

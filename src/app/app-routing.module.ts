@@ -7,6 +7,14 @@ const routes: Routes = [
   {
     path: '',
     loadChildren: ()=> import('./home/home.module').then(m => m.HomeModule)
+  },
+  {
+    path: 'mail',
+    loadChildren: () => import('./mail/mail.module').then(m => m.MailModule),
+  },
+  {
+    path: '**',
+    redirectTo: ''
   }
 ];
 

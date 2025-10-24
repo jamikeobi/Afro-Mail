@@ -1,0 +1,289 @@
+<div class="tracking-container container py-4">
+  <!-- Error Alert -->
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    <strong>Error:</strong> {{ error }}
+    <button type="button" class="btn-close" (click)="clearError()" aria-label="Close"></button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Loading email details...</span>
+    </div>
+    <p class="text-muted mt-3">Loading email tracking details...</p>
+  </div>
+
+  <!-- Email Tracking Content -->
+  <div *ngIf="email && !isLoading" class="row">
+    <div class="col-12">
+      <!-- Header -->
+      <div class="tracking-header row align-items-center mb-4">
+        <div class="col-md-6">
+          <button 
+            routerLink="/mail" 
+            class="btn btn-primary btn-lg px-4"
+          >
+            <i class="fas fa-arrow-left me-2"></i>
+            Back to Dashboard
+          </button>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <h1 class="tracking-title mb-0">
+            <i class="fas fa-search-location me-3 text-primary"></i>
+            Email Tracking
+          </h1>
+        </div>
+      </div>
+
+      <!-- Email Details Card -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-0 py-4">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 class="email-subject mb-2">
+                <i class="fas fa-envelope me-2 text-primary"></i>
+                {{ email.subject }}
+              </h2>
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <span 
+                  class="status-badge badge" 
+                  [ngClass]="getStatusBadgeClass(email.status)"
+                >
+                  <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>
+                  {{ email.status | titlecase }}
+                </span>
+                <span class="text-muted small">
+                  <i class="fas fa-clock me-1"></i>
+                  Sent: {{ email.createdAt | date:'medium' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row g-4">
+            <!-- Recipient Information -->
+            <div class="col-lg-6">
+              <h5 class="section-title mb-3">
+                <i class="fas fa-users me-2 text-primary"></i>
+                Recipient Information
+              </h5>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label fw-semibold text-muted small mb-1">To Address</label>
+                  <div class="recipient-info p-3 bg-light rounded">
+                    <i class="fas fa-user-circle me-2 text-primary"></i>
+                    {{ email.to }}
+                  </div>
+                </div>
+                <div class="col-12" *ngIf="email.cc.length > 0">
+                  <label class="form-label fw-semibold text-muted small mb-1">
+                    <i class="fas fa-copy me-1 text-info"></i>
+                    CC Recipients
+                  </label>
+                  <div class="p-3 bg-light rounded">
+                    <div *ngFor="let cc of email.cc" class="d-flex align-items-center mb-1">
+                      <i class="fas fa-user me-2 text-info" style="font-size: 0.8rem;"></i>
+                      {{ cc }}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12" *ngIf="email.bcc.length > 0">
+                  <label class="form-label fw-semibold text-muted small mb-1">
+                    <i class="fas fa-eye-slash me-1 text-secondary"></i>
+                    BCC Recipients
+                  </label>
+                  <div class="p-3 bg-light rounded">
+                    <div *ngFor="let bcc of email.bcc" class="d-flex align-items-center mb-1">
+                      <i class="fas fa-user-secret me-2 text-secondary" style="font-size: 0.8rem;"></i>
+                      {{ bcc }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tracking Information -->
+            <div class="col-lg-6">
+              <h5 class="section-title mb-3">
+                <i class="fas fa-qrcode me-2 text-primary"></i>
+                Tracking Information
+              </h5>
+              <div class="row g-3">
+                <div class="col-12" *ngIf="email.trackingId">
+                  <label class="form-label fw-semibold text-muted small mb-1">Tracking ID</label>
+                  <div class="copyable-field p-3 bg-light rounded">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <code class="tracking-code flex-grow-1">{{ email.trackingId }}</code>
+                      <button 
+                        (click)="copyToClipboard(email.trackingId, 'Tracking ID')"
+                        class="btn btn-outline-primary btn-sm ms-2"
+                      >
+                        <i class="fas fa-copy"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12" *ngIf="email.contractAddress">
+                  <label class="form-label fw-semibold text-muted small mb-1">Contract Address</label>
+                  <div class="copyable-field p-3 bg-light rounded">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <code class="contract-code flex-grow-1">{{ email.contractAddress }}</code>
+                      <button 
+                        (click)="copyToClipboard(email.contractAddress, 'Contract Address')"
+                        class="btn btn-outline-primary btn-sm ms-2"
+                      >
+                        <i class="fas fa-copy"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold text-muted small mb-1">Email ID</label>
+                  <div class="p-3 bg-light rounded">
+                    <code class="text-muted">{{ email.id }}</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tracking Progress -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-0 py-4">
+          <h3 class="progress-title mb-0">
+            <i class="fas fa-shipping-fast me-2 text-primary"></i>
+            Delivery Progress
+          </h3>
+        </div>
+        <div class="card-body">
+          <!-- Progress Bar -->
+          <div class="progress-bar-container mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted small">Delivery Progress</span>
+              <span class="progress-text fw-bold text-primary">{{ trackingProgress }}% Complete</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div 
+                class="progress-bar progress-bar-striped progress-bar-animated" 
+                role="progressbar" 
+                [style.width.%]="trackingProgress"
+                [attr.aria-valuenow]="trackingProgress" 
+                aria-valuemin="0" 
+                aria-valuemax="100"
+              ></div>
+            </div>
+          </div>
+          
+          <!-- Progress Steps -->
+          <div class="progress-steps">
+            <div class="row g-4">
+              <div 
+                *ngFor="let step of trackingSteps; let i = index" 
+                class="col-lg-3 col-md-6"
+              >
+                <div 
+                  class="progress-step text-center p-4 rounded"
+                  [class.completed]="step.completed"
+                  [class.current]="isCurrentStep(i)"
+                >
+                  <div class="step-icon mx-auto mb-3">
+                    <span *ngIf="step.completed" class="completed-icon">
+                      <i class="fas fa-check"></i>
+                    </span>
+                    <span *ngIf="!step.completed" class="step-number">
+                      {{ i + 1 }}
+                    </span>
+                  </div>
+                  <h6 class="step-label mb-2">{{ step.label }}</h6>
+                  <p class="step-description small text-muted mb-0">
+                    {{ getStepDescription(i) }}
+                  </p>
+                  <div class="step-time small text-muted mt-2" *ngIf="step.completed">
+                    <i class="fas fa-clock me-1"></i>
+                    {{ getStepTime(i) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Body Preview -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 py-4">
+          <h3 class="body-title mb-0">
+            <i class="fas fa-file-alt me-2 text-primary"></i>
+            Email Content
+          </h3>
+        </div>
+        <div class="card-body p-0">
+          <div class="email-body p-4">
+            <div class="email-meta border-bottom pb-3 mb-3">
+              <div class="row">
+                <div class="col-md-6">
+                  <strong>Subject:</strong> {{ email.subject }}
+                </div>
+                <div class="col-md-6 text-md-end">
+                  <strong>Sent:</strong> {{ email.createdAt | date:'full' }}
+                </div>
+              </div>
+            </div>
+            <div class="email-content">
+              <pre class="email-body-text">{{ email.body }}</pre>
+            </div>
+            <div class="email-footer border-top pt-3 mt-3">
+              <small class="text-muted">
+                <i class="fas fa-info-circle me-1"></i>
+                This email was sent via Afro Mailer with tracking enabled.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Not Found -->
+  <div *ngIf="!email && !isLoading" class="not-found">
+    <div class="card border-0 shadow-sm text-center py-5">
+      <div class="card-body">
+        <div class="empty-icon mb-4">
+          <i class="fas fa-envelope-open-text fa-4x text-muted"></i>
+        </div>
+        <h2 class="empty-title h3 text-muted mb-3">Email Not Found</h2>
+        <p class="empty-description text-muted mb-4">
+          The email you're looking for doesn't exist or may have been removed.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <button routerLink="/mail" class="btn btn-primary btn-lg">
+            <i class="fas fa-tachometer-alt me-2"></i>
+            Back to Dashboard
+          </button>
+          <button routerLink="/mail/new" class="btn btn-outline-primary btn-lg">
+            <i class="fas fa-plus-circle me-2"></i>
+            Compose New Email
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Success Toast -->
+  <div *ngIf="showCopyToast" class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
+    <div class="toast show" role="alert">
+      <div class="toast-header bg-success text-white">
+        <i class="fas fa-check-circle me-2"></i>
+        <strong class="me-auto">Copied!</strong>
+        <button type="button" class="btn-close btn-close-white" (click)="showCopyToast = false"></button>
+      </div>
+      <div class="toast-body">
+        {{ copiedItem }} copied to clipboard
+      </div>
+    </div>
+  </div>
+</div>

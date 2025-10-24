@@ -1,0 +1,304 @@
+:host {
+    display: block;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+// Brand Colors
+$primary-color: #173321;
+$secondary-color: #6bc239;
+
+.compose-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+// Page Header
+.page-title {
+    color: $primary-color;
+    font-size: 2.5rem;
+    font-weight: 700;
+
+    @media (max-width: 768px) {
+        font-size: 2rem;
+        text-align: center;
+    }
+}
+
+// Card Styles
+.smtp-card {
+    border-left: 4px solid $primary-color;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .card-title {
+        color: $primary-color;
+        font-weight: 700;
+    }
+}
+
+// Form Enhancements
+.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+
+    &:focus {
+        border-color: $secondary-color;
+        box-shadow: 0 0 0 0.25rem rgba(107, 194, 57, 0.25);
+    }
+
+    &.is-invalid {
+        border-color: #dc3545;
+
+        &:focus {
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+    }
+}
+
+.form-label {
+    font-weight: 600;
+    color: $primary-color;
+    margin-bottom: 8px;
+}
+
+.form-text {
+    font-size: 0.875rem;
+}
+
+// Button Styles
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+    }
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, $primary-color, #1e4e2f);
+    border: none;
+
+    &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #1e4e2f, $primary-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(23, 51, 33, 0.4);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.25rem rgba(23, 51, 33, 0.25);
+    }
+}
+
+.btn-success {
+    background: linear-gradient(135deg, $secondary-color, #5aa832);
+    border: none;
+
+    &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #5aa832, $secondary-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(107, 194, 57, 0.4);
+    }
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+}
+
+// Queue Styles
+.queue-item {
+    transition: all 0.3s ease;
+    background: white;
+
+    &:hover {
+        background: #f8f9fa;
+        transform: translateX(4px);
+    }
+
+    &:last-child {
+        border-bottom: none !important;
+    }
+}
+
+.queue-number {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.email-subject {
+    color: $primary-color;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.email-meta {
+    font-size: 0.875rem;
+}
+
+// Success Alert
+.alert-success {
+    border: none;
+    border-left: 4px solid $secondary-color;
+    background: linear-gradient(135deg, rgba(107, 194, 57, 0.1), rgba(56, 161, 105, 0.05));
+
+    .alert-heading {
+        color: $primary-color;
+        font-weight: 700;
+    }
+}
+
+.contract-info {
+    border: 1px solid #dee2e6;
+
+    .contract-address {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        color: $primary-color;
+        word-break: break-all;
+        background: rgba(23, 51, 33, 0.05);
+        padding: 8px 12px;
+        border-radius: 4px;
+    }
+}
+
+// Toast Notification
+.toast {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+// Badge Styles
+.badge {
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+// Loading States
+.spinner-border {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+// Error Alert
+.alert-danger {
+    border: none;
+    border-left: 4px solid #dc3545;
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+
+    .btn-close:focus {
+        box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    :host {
+        padding: 1rem;
+    }
+
+    .compose-container {
+        padding: 0;
+    }
+
+    .btn-lg {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .d-flex.gap-3 {
+        gap: 0.5rem !important;
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    .queue-item {
+        .row {
+            flex-direction: column;
+            text-align: center;
+
+            .col-auto {
+                margin-bottom: 1rem;
+            }
+
+            .col {
+                margin-bottom: 1rem;
+            }
+        }
+    }
+
+    .alert-success {
+        .d-flex {
+            flex-direction: column;
+            text-align: center;
+
+            .me-3 {
+                margin-right: 0 !important;
+                margin-bottom: 1rem;
+            }
+        }
+
+        .mt-3 {
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    }
+}
+
+// Animations
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+// Custom scrollbar for textareas
+textarea.form-control {
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+
+        &:hover {
+            background: #a8a8a8;
+        }
+    }
+}

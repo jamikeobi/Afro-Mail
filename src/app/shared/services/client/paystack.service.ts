@@ -124,7 +124,7 @@ export class PaystackService {
       headers: this.getHeaders(),
     });
   }
-
+  
   // Fetch list of states for address verification
   getStates(countryCode: string): Observable<StateResponse> {
     const params = new HttpParams().set('country', countryCode);
