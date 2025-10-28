@@ -1,28 +1,10 @@
 {
   "records": [
     {
-      "name": "cards",
-      "unique": []
-    },
-    {
-      "name": "donations",
-      "unique": []
-    },
-    {
-      "name": "partners",
-      "unique": []
-    },
-    {
       "name": "transactions",
-      "unique": []
-    },
-    {
-      "name": "warehouse",
-      "unique": []
-    },
-    {
-      "name": "accounts",
-      "unique": []
+      "unique": [],
+      "dbHash": "81dc075c3d55230215300137991a25f90be4c243a55580fe2af7538774147bd6",
+      "adminHash": "7932b2e116b076a54f452848eaabd5857f61bd957fe8a218faf216f24c9885bb"
     }
   ]
 }

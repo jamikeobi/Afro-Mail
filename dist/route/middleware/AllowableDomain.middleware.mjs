@@ -2,8 +2,10 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const ALLOWED_DEV_DOMAINS = [
-  'http://localhost:5000',
-  'http://localhost:2000',
+  'http://localhost:'+process.env.PORT,
+  process.env.AUTH_URL,
+  "http://" + process.env.IP+":"+process.env.PORT
+
 ];
 
 const ALLOWED_PROD_DOMAINS = [];
@@ -13,7 +15,8 @@ const ALLOWED_DOMAINS = isDev ? ALLOWED_DEV_DOMAINS : ALLOWED_PROD_DOMAINS;
 
 export default async function allowableDomainMiddleware(req, res, next) {
   let origin = req.get('origin');
-  // console.log('New Request From Origin:', origin);
+  console.log('New Request From Origin:', origin);
+  console.log(req.get('Access-Control-Request-Headers'));
 
   // Collect client_device_* headers from Access-Control-Request-Headers
   let allowedHeaders = ['Content-Type', 'Authorization', 'auth'];

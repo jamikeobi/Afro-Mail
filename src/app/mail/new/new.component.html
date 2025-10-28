@@ -31,46 +31,13 @@
     <div class="col-lg-8 col-xl-6">
       <div class="card border-0 shadow-sm smtp-card">
         <div class="card-header bg-white border-0 py-4">
-          <h2 class="card-title mb-0">
-            <i class="fas fa-plug me-2 text-primary"></i>
+          <h2 class="card-title mb-0 text-white">
+            <i class="fas fa-plug me-2"></i>
             Connect SMTP Server
           </h2>
         </div>
         <div class="card-body">
-          <form [formGroup]="smtpForm" (ngSubmit)="connectSmtp()">
-            <div class="mb-4">
-              <label for="smtpAddress" class="form-label fw-semibold">
-                SMTP Address
-                <span class="text-danger">*</span>
-              </label>
-              <input
-                id="smtpAddress"
-                type="text"
-                formControlName="smtpAddress"
-                placeholder="0x7839a1b2c3d4e5f6"
-                class="form-control form-control-lg"
-                [class.is-invalid]="smtpForm.get('smtpAddress')?.invalid && smtpForm.get('smtpAddress')?.touched"
-              >
-              <div *ngIf="smtpForm.get('smtpAddress')?.invalid && smtpForm.get('smtpAddress')?.touched" 
-                   class="invalid-feedback">
-                <i class="fas fa-exclamation-circle me-1"></i>
-                Valid SMTP address required (format: 0x7839... with minimum 8 hex characters)
-              </div>
-              <div class="form-text text-muted">
-                <i class="fas fa-info-circle me-1"></i>
-                Enter your SMTP server address starting with 0x followed by hexadecimal characters
-              </div>
-            </div>
-            <button
-              type="submit"
-              [disabled]="!smtpForm.valid || isConnecting"
-              class="btn btn-primary btn-lg w-100"
-            >
-              <span *ngIf="isConnecting" class="spinner-border spinner-border-sm me-2" role="status"></span>
-              <i *ngIf="!isConnecting" class="fas fa-link me-2"></i>
-              {{ isConnecting ? 'Connecting to SMTP...' : 'Connect SMTP Server' }}
-            </button>
-          </form>
+          <shared-smtp-button></shared-smtp-button>
         </div>
       </div>
     </div>

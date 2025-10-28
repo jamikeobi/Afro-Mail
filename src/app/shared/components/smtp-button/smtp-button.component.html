@@ -1,0 +1,8 @@
+<button
+        mat-raised-button
+        (click)="openLoginModal()"
+        [disabled]="isLoggedIn"
+        class="btn animated-button mb-4 btn btn-primary btn-lg px-4"
+      >
+        {{ isLoggedIn ? "Welcome" : "Connect SMTP" }}
+      </button>

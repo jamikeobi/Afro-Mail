@@ -16,6 +16,10 @@ import {IvyCarouselModule} from 'angular-responsive-carousel';
 // Import library module
 import { NgxAudioPlayerModule } from 'ngx-audio-player';
 import {RouterModule} from '@angular/router';
+import { AuthComponent } from './components/auth/auth.component';
+import { AuthButtonComponent } from './components/auth-button/auth-button.component';
+import { SmtpComponent } from './components/smtp/smtp.component';
+import { SmtpButtonComponent } from './components/smtp-button/smtp-button.component';
 
 @NgModule({
   declarations: [
@@ -23,6 +27,10 @@ import {RouterModule} from '@angular/router';
     SearchSortPipe,
     SheduleMomentPipe,
     CustomTimerPipe,
+    AuthComponent,
+    AuthButtonComponent,
+    SmtpComponent,
+    SmtpButtonComponent
   ],
   imports: [
     CommonModule,
@@ -54,6 +62,10 @@ import {RouterModule} from '@angular/router';
     CustomTimerPipe,
     IvyCarouselModule,
     NgxAudioPlayerModule,
+    AuthComponent,
+    AuthButtonComponent,
+    SmtpComponent,
+    SmtpButtonComponent
   ]
 })
 export class SharedModule {

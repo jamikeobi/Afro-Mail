@@ -17,7 +17,7 @@ declare const $:any;
 })
 export class DeviceService {
   apiUrl: string = environment.api;
-  emailApiUrl: string = environment.emailApi;
+
   toastOptions: any = {
     timeOut: 10000,
     showProgressBar: true,
@@ -125,13 +125,7 @@ export class DeviceService {
       })
     )
   }
-  mail(event: any) {
-    return this.http.post(`${this.emailApiUrl}`, event).pipe(
-      tap((evnt:any)=>{
 
-      })
-    )
-  }
   getIp(): Observable<any> {
     return this.http.get(`https://api.ipify.org/?format=json`).pipe(map((data:any)=>data.ip));
   }
