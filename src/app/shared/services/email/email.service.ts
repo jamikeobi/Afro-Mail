@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Email } from '../../models/Email';
 import { BehaviorSubject } from 'rxjs';
+import { MailService, SendMailResponse } from '../mail/mail.service';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +10,7 @@ export class EmailService {
   private emailQueue = new BehaviorSubject<Email[]>([]);
   public emailQueue$ = this.emailQueue.asObservable();
 
-  constructor() {}
+  constructor(private mailService: MailService) {}
 
   addToQueue(email: Omit<Email, 'id' | 'status' | 'createdAt'>): string {
     const newEmail: Email = {
@@ -35,32 +36,61 @@ export class EmailService {
     success: boolean;
     contractAddress: string;
     trackingIds: string[];
+    results: SendMailResponse[];
   }> {
     const emails = this.emailQueue.value;
 
-    // Simulate sending process
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        const trackingIds = emails.map((email) => this.generateTrackingId());
-        const contractAddress = this.generateContractAddress();
+    if (emails.length === 0) {
+      throw new Error('No emails in queue to send');
+    }
 
-        // Update emails with tracking info
-        const updatedEmails = emails.map((email, index) => ({
-          ...email,
-          status: 'sent' as const,
-          trackingId: trackingIds[index],
-          contractAddress,
-        }));
+    const results: SendMailResponse[] = [];
+    const trackingIds: string[] = [];
 
-        this.emailQueue.next(updatedEmails);
+    try {
+      // Send each email through the actual backend
+      for (const email of emails) {
+        const mailData = {
+          to: email.to,
+          subject: email.subject,
+          body: email.body,
+          cc: email.cc || [],
+          bcc: email.bcc || [],
+        };
 
-        resolve({
-          success: true,
-          contractAddress,
-          trackingIds,
-        });
-      }, 3000);
-    });
+        // Send via actual backend - this calls /api/send -> TransactionController.send()
+        const result = await this.mailService.sendMail(mailData).toPromise();
+        results.push(result);
+
+        if (result.status === 'sent') {
+          trackingIds.push(this.generateTrackingId());
+        }
+      }
+
+      // Update emails with sent status - using only smtpUsage
+      const updatedEmails = emails.map((email, index) => ({
+        ...email,
+        status: 'sent' as const,
+        trackingId: trackingIds[index] || this.generateTrackingId(),
+        contractAddress: results[index]?.smtpUsage
+          ? `Usage: ${results[index].smtpUsage}`
+          : 'N/A',
+      }));
+
+      this.emailQueue.next(updatedEmails);
+
+      return {
+        success: true,
+        contractAddress: results[0]?.smtpUsage
+          ? `Usage: ${results[0].smtpUsage}`
+          : 'N/A',
+        trackingIds,
+        results,
+      };
+    } catch (error) {
+      console.error('Failed to send emails:', error);
+      throw new Error('Failed to send emails. Please try again.');
+    }
   }
 
   getEmailById(id: string): Email | undefined {

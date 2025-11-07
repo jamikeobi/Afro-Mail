@@ -1,3 +1,4 @@
+import mailService from "../service/Mail.service.mjs";
 import SMTPService from "../service/SMTP.service.mjs";
 import transactionService from "../service/Transaction.service.mjs";
 
@@ -11,30 +12,152 @@ class TransactionController {
     this.smtpService = SMTPService.getInstance();
   }
 
-  async send(req,res){
-    if(!req.body.mail){
+  async send(req, res) {
+    if (!req.body.mail) {
       return res.status(400).json({ error: 'Require a mail data to send mail' });
     }
-    if(!req.body.mail.subject){
+    if (!req.body.mail.subject) {
       return res.status(400).json({ error: 'Require a mail subject to send mail' });
     }
-    if(!req.body.mail.to){
+    if (!req.body.mail.to) {
       return res.status(400).json({ error: 'Require a mail (TO) to send mail' });
     }
-    if(!req.body.mail.body){
+    if (!req.body.mail.body) {
       return res.status(400).json({ error: 'Require a mail body to send mail' });
     }
-    let usage;
-    let error;
-    console.log("Usage");
+
     try {
-      usage = await this.smtpService.use(req.body.mail.subject,req.body.mail.to,process.env.ADMIN_EMAIL,null,req.body.mail.body);
+      console.log('Sending request to SMTP app:', `${process.env.SMTP_APP_URL}/api/send`);
+
+      // Step 1: Prepare the data for SMTP app
+      const postData = JSON.stringify({
+        mail: {
+          subject: req.body.mail.subject,
+          to: req.body.mail.to,
+          body: req.body.mail.body,
+          cc: req.body.mail.cc || [],
+          bcc: req.body.mail.bcc || [],
+          text: req.body.mail.text || req.body.mail.body
+        }
+      });
+
+      // Step 2: Use dynamic import for http module
+      const http = await import('http');
+
+      // Step 3: Parse the SMTP app URL
+      const smtpUrl = new URL(process.env.SMTP_APP_URL);
+      const smtpHostname = smtpUrl.hostname;
+      const smtpPort = smtpUrl.port || 80;
+
+      // Step 4: Prepare headers that decrypt middleware expects
+      const requestedAt = Date.now().toString();
+      const headers = {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(postData),
+        'Origin': 'http://localhost:3100', // Mailer app origin
+        'AppAddress': 'mailer-app', // Your app identifier
+        'RequestedAt': requestedAt, // Current timestamp
+        'Accept': 'application/json'
+      };
+
+      console.log('Making HTTP request with headers:', headers);
+
+      // Step 5: Make HTTP request to SMTP app
+      const smtpResult = await new Promise((resolve, reject) => {
+        const options = {
+          hostname: smtpHostname,
+          port: smtpPort,
+          path: '/api/send',
+          method: 'POST',
+          headers: headers
+        };
+
+        const request = http.request(options, (response) => {
+          let data = '';
+
+          response.on('data', (chunk) => {
+            data += chunk;
+          });
+
+          response.on('end', () => {
+            try {
+              const parsedData = JSON.parse(data);
+              resolve({
+                data: parsedData,
+                statusCode: response.statusCode,
+                ok: response.statusCode >= 200 && response.statusCode < 300
+              });
+            } catch (parseError) {
+              console.error('Failed to parse SMTP response:', parseError);
+              reject(new Error(`Failed to parse SMTP response: ${parseError.message}`));
+            }
+          });
+        });
+
+        request.on('error', (error) => {
+          console.error('SMTP request failed:', error);
+          reject(new Error(`SMTP request failed: ${error.message}`));
+        });
+
+        request.setTimeout(10000, () => {
+          request.destroy();
+          reject(new Error('SMTP request timeout'));
+        });
+
+        request.write(postData);
+        request.end();
+      });
+
+      console.log('SMTP App response:', smtpResult);
+
+      // Step 6: Check if SMTP sending was successful
+      if (!smtpResult.ok || smtpResult.data.error) {
+        return res.status(400).json({
+          error: 'Failed to send email via SMTP',
+          details: smtpResult.data.details || smtpResult.data.error
+        });
+      }
+
+      // Step 7: Only insert mail record if SMTP was successful
+      const mailData = {
+        to: req.body.mail.to,
+        subject: req.body.mail.subject,
+        body: req.body.mail.body,
+        cc: req.body.mail.cc || [],
+        bcc: req.body.mail.bcc || [],
+        sentAt: new Date(),
+        status: 'sent',
+        smtpUsed: smtpResult.data.usedAddress,
+        messageId: smtpResult.data.info?.messageId || null,
+        usage: smtpResult.data.usage || 0
+      };
+
+      const mailResult = await mailService.create(mailData);
+
+      if (mailResult.success) {
+        return res.status(201).json({
+          status: 'sent',
+          mail: mailResult,
+          smtpUsage: smtpResult.data.usage
+        });
+      } else {
+        return res.status(500).json({
+          error: 'Email sent but failed to save mail record',
+          errors: mailResult.errors
+        });
+      }
+
     } catch (err) {
-      console.log(err);
-      error = err;
+      console.error('Send mail error:', err);
+      return res.status(500).json({
+        error: 'Internal server error',
+        details: err.message
+      });
     }
-    return res.status(201).json({status:'dispatched', usage, error});
   }
+
+
+
   // Create a single transaction record
 
   async create(req, res) {

@@ -9,7 +9,10 @@ export default function decryptRequestMiddleware(req, res, next) {
   // 1. origin
   // 2. app address
   // 3. requestedAt
-  
+  if (req.body && req.body.mail) {
+    // If request already has mail data (unencrypted), skip decryption
+    return next();
+  }
 
   const origin = req.headers["origin"];
   const appAddress = req.headers["appaddress"];

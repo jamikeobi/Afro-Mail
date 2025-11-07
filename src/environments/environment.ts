@@ -4,10 +4,10 @@
 
 export const environment = {
   production: false,
-  appDomain: 'http://192.168.43.59:3100',
-  api: 'http://192.168.43.59:3100/api',
-  authUrl: 'http://192.168.43.59:1959',
-  smtpUrl: 'http://192.168.43.59:1961',
+  appDomain: 'http://localhost:3100',
+  api: 'http://localhost:3100/api',
+  authUrl: 'http://localhost:1959',
+  smtpUrl: 'http://localhost:2600',
   pub_key: "7f2G4iAwNUrJcGe05gNUrJBYZjsGkcAY0LWp9ck0826oA0826wNUrJcAf2G2G4iAnrY0LWp9n",
   paystack: "",
   tawkexternal: "",

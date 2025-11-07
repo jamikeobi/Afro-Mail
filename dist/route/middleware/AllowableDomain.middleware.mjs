@@ -5,7 +5,8 @@ const ALLOWED_DEV_DOMAINS = [
   'http://localhost:'+process.env.PORT,
   process.env.AUTH_URL,
   "http://" + process.env.IP+":"+process.env.PORT,
-  "http://192.168.43.59:3100"
+  "http://192.168.43.55:2600",
+  "http://192.168.43.55:3100"
 
 ];
 

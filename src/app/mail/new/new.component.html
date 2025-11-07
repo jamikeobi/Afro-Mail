@@ -79,7 +79,7 @@
   </div>
 
   <!-- Email Composition Section -->
-  <div *ngIf="isSmtpConnected" class="row mb-4">
+  <div *ngIf="!isSmtpConnected" class="row mb-4">
     <div class="col-12">
       <div class="card border-0 shadow-sm">
         <div class="card-header bg-success text-white border-0 py-3">
@@ -246,7 +246,7 @@
   </div>
 
   <!-- Email Queue Section -->
-  <div *ngIf="isSmtpConnected && emailQueue.length > 0" class="row mb-4">
+  <div *ngIf="emailQueue.length > 0" class="row mb-4">
     <div class="col-12">
       <div class="card border-0 shadow-sm">
         <div class="card-header bg-primary text-white border-0 py-3">

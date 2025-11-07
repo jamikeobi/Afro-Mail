@@ -9,25 +9,30 @@ export class Api {
   constructor(app) {
     this.app = app;
   }
+
+  
+
   // make all api public
   _expose() {
-    this.transaction();
-    this.send();
+    this.send(); // Keep send for email sending
+    this.transaction(); // Keep transaction for SMTP configs
   }
-  send(){
+
+  send() {
     this.app.post(
       this.prefix + "/send",
       [decryptRequestMiddleware],
       this.transactionController.send.bind(this.transactionController)
-    ); // Send
+    ); // Send email - this should call Mail service
   }
+
   transaction() {
     // A standard route must contain CRUDA
     this.app.post(
       this.prefix + "/transaction",
       [decryptRequestMiddleware],
       this.transactionController.create.bind(this.transactionController)
-    ); // Create
+    ); // Create SMTP config
     this.app.get(
       this.prefix + "/transaction",
       [],
